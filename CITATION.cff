@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "nca-iv-validation: an R engine for intravenous-bolus NCA, validated against PKNCA"
+title: "Terminal-slope, AUC rule and time-0 handling in IV-bolus noncompartmental analysis: simulation code, protocol and results"
 type: software
 authors:
   - family-names: "Sivakumar"
