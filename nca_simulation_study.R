@@ -1,11 +1,3 @@
-# ==============================================================================
-# NCA accuracy study: how do terminal-slope, AUC and C0 choices affect the
-# error of AUC0-inf and half-life under different designs and noise levels?
-# See PROTOCOL.md. Run top to bottom in RStudio.
-# Needs: install.packages("tidyverse")
-# Start with n_rep <- 100 to check it runs, then set n_rep <- 1000.
-# Not run by the author of this script; send me any error with its line number.
-# ==============================================================================
 library(tidyverse)
 
 n_rep <- 1000
@@ -100,7 +92,7 @@ scen <- expand.grid(model = names(models), design = names(designs), cv = cvs,
                     stringsAsFactors = FALSE)
 
 # ------------------------------------------------------------------------------
-# 3. Self-test: noise-free mono-exponential must be recovered
+# 3. Self-test
 # ------------------------------------------------------------------------------
 tt <- designs$dense_t0
 est <- nca_sim(tt, conc_fun(models$mono, tt), "best_adjr2", "linlog", "backextrap")
