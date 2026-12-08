@@ -1,10 +1,3 @@
-# ==============================================================================
-# NCA add-on: (A) real-data check on Indometh, (B) method disagreement as a
-# reliability flag for the terminal half-life.
-# Author: Raksana Sivakumar. Needs tidyverse only. Run: source("nca_realdata_and_flag.R")
-# Writes indometh_slope_methods.csv, flag_discrimination_auc.csv, span_bins.csv,
-# spread_bins.csv. About 1-2 minutes. Intravenous bolus, simulation + one real dataset.
-# ==============================================================================
 library(tidyverse)
 set.seed(2026)
 
