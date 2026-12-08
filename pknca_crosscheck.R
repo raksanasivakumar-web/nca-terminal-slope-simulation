@@ -10,7 +10,7 @@ tt  <- c(0, 0.25, 0.5, 1, 2, 4, 6, 8, 12, 24, 36)
 tru <- function(t) 6 * exp(-1.2 * t) + 3 * exp(-0.1 * t)
 n   <- 300
 res <- lapply(seq_len(n), function(i) {
-  conc <- tru(tt) * exp(rnorm(length(tt), 0, sqrt(log(1 + 0.10^2))))   # 10% lognormal error
+  conc <- tru(tt) * exp(rnorm(length(tt), 0, sqrt(log(1 + 0.10^2))))   
   mine <- nca_sim(tt, conc, "best_adjr2", "linlog", "backextrap")
   d <- data.frame(id = 1, time = tt, conc = conc)
   conc_obj <- PKNCAconc(d, conc ~ time | id)
