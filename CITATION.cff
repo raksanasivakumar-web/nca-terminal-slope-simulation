@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "nca-iv-validation: an R engine for intravenous-bolus NCA, validated against PKNCA"
+type: software
+authors:
+  - family-names: "Sivakumar"
+    given-names: "Raksana"
+    orcid: "https://orcid.org/0009-0001-0282-2521"
+version: 0.2.0
+date-released: 2026-12-08
+license: MIT
+repository-code: "https://github.com/raksanasivakumar-web/nca-iv-validation"
