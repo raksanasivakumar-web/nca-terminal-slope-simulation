@@ -63,7 +63,7 @@ nca_iv <- function(time, conc, dose, min_pts = 3) {
 # Self Test
 # ------------------------------------------------------------------------------
 tt  <- c(0, 1, 2, 4, 8, 12)
-cc  <- 10 * exp(-0.2 * tt)             # true lambda_z = 0.2, true AUCinf = 50
+cc  <- 10 * exp(-0.2 * tt)             
 chk <- nca_iv(tt, cc, dose = 100)
 stopifnot(abs(chk$lambda_z - 0.2) < 1e-8,
           abs(chk$AUCinf - 50) / 50 < 1e-6)
