@@ -26,7 +26,7 @@ nca_sim <- function(time, conc, lz_method, auc_rule, c0_method, min_pts = 3) {
     c0 <- if (c0_method == "backextrap") {
       s <- log(conc[2] / conc[1]) / (time[2] - time[1])
       conc[1] * exp(-s * time[1])
-    } else conc[1]                       # "first_obs": assume C0 = first sample
+    } else conc[1]                       
     time <- c(0, time); conc <- c(c0, conc)
   }
   n  <- length(time)
@@ -56,7 +56,7 @@ nca_sim <- function(time, conc, lz_method, auc_rule, c0_method, min_pts = 3) {
   if (!any(ok)) return(na_est)
   ks <- ks[ok]; lz <- lz[ok]; adj <- adj[ok]
   j <- 1
-  if (lz_method == "best_adjr2") {      # best adj R^2; ties within 1e-4 -> more points
+  if (lz_method == "best_adjr2") {     
     keep <- adj >= max(adj) - 1e-4
     j <- which(keep)[which.max(ks[keep])]
   }
@@ -108,7 +108,7 @@ for (s in seq_len(nrow(scen))) {
   m      <- models[[scen$model[s]]]
   ts     <- designs[[scen$design[s]]]
   truth  <- conc_fun(m, ts)
-  sdlog  <- sqrt(log(1 + scen$cv[s]^2))          # lognormal error with this CV
+  sdlog  <- sqrt(log(1 + scen$cv[s]^2))          
   tauc   <- true_auc(m)
   rows <- vector("list", n_rep * nrow(variants)); i <- 0
   for (r in seq_len(n_rep)) {
@@ -129,7 +129,7 @@ for (s in seq_len(nrow(scen))) {
   cat(sprintf("scenario %d / %d done\n", s, nrow(scen)))
 }
 raw <- bind_rows(raw_list)
-saveRDS(raw, "sim_raw.rds")        # large; do not commit to GitHub
+saveRDS(raw, "sim_raw.rds")       
 
 # ------------------------------------------------------------------------------
 # 5. Summaries
