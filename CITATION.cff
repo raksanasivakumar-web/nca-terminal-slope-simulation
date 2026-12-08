@@ -1,12 +1,18 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "nca-iv-validation: an R engine for intravenous-bolus NCA, validated against PKNCA"
+title: "Terminal-slope, AUC rule and time-0 handling in IV-bolus noncompartmental analysis: simulation code, protocol and results"
 type: software
 authors:
   - family-names: "Sivakumar"
     given-names: "Raksana"
     orcid: "https://orcid.org/0009-0001-0282-2521"
-version: 0.2.0
+    affiliation: "JSS College of Pharmacy, Ooty"
+version: 1.1.0
 date-released: 2026-12-08
 license: MIT
-repository-code: "https://github.com/raksanasivakumar-web/nca-iv-validation"
+repository-code: "https://github.com/raksanasivakumar-web/nca-terminal-slope-simulation"
+keywords:
+  - noncompartmental analysis
+  - terminal half-life
+  - simulation
+  - pharmacokinetics
